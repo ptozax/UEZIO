@@ -2,8 +2,20 @@ import { useEffect, useState } from 'react'
 import { T, LANGS } from './i18n.js'
 import Pipeline from './components/Pipeline.jsx'
 import Brief from './components/Brief.jsx'
+import {
+  siTypescript, siReact, siNextdotjs, siVuedotjs, siFlutter, siNodedotjs, siPython, siFastapi, siLaravel,
+  siPostgresql, siMysql, siRedis, siDocker, siNginx, siGooglecloud, siFirebase, siLine, siGithub,
+} from 'simple-icons'
 
-const STACK = ['TypeScript', 'React', 'Next.js', 'Vue', 'Flutter', 'Node.js', 'Python', 'FastAPI', 'Laravel', 'PostgreSQL', 'MySQL', 'Redis', 'Docker', 'Nginx', 'AWS', 'Google Cloud', 'Firebase', 'LINE Messaging API', 'Git / GitHub']
+// Brand logos from simple-icons. Near-black logos follow the text colour so they stay visible in dark mode.
+const STACK = [
+  siTypescript, siReact, siNextdotjs, siVuedotjs, siFlutter, siNodedotjs, siPython, siFastapi, siLaravel,
+  siPostgresql, siMysql, siRedis, siDocker, siNginx, siGooglecloud, siFirebase, siLine, siGithub,
+]
+const isDark = hex => {
+  const n = parseInt(hex, 16)
+  return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) < 40
+}
 
 const ICONS = {
   web: <><rect x="3" y="5" width="22" height="16" rx="2.5" stroke="#8fd3ff" strokeWidth="2.2" fill="none" /><path d="M3 10h22" stroke="#8fd3ff" strokeWidth="2.2" /><path d="M9 25h10" stroke="#e0115f" strokeWidth="2.6" strokeLinecap="round" /></>,
@@ -141,7 +153,14 @@ export default function App() {
         <section className="band proc">
           <div className="wrap">
             <Head {...t.stack} />
-            <div className="stackrow">{STACK.map(x => <span key={x}>{x}</span>)}</div>
+            <ul className="logos">
+              {STACK.map(i => (
+                <li key={i.slug}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill={isDark(i.hex) ? 'currentColor' : `#${i.hex}`}><path d={i.path} /></svg>
+                  <span>{i.title}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
