@@ -132,10 +132,14 @@ footer .logo{color:#fff;font-size:18px}
 .out .btn.ghost{color:#fff}
 .acts-row{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.nav .right{margin-left:auto}}
-.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
-@media(max-width:1100px){.logos{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.logos li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);text-align:center;transition:transform .15s,border-color .15s}
+.marquee{overflow:hidden;margin-inline:calc(-1 * max(5vw,16px));-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:marquee 45s linear infinite}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.logos{list-style:none;margin:0;padding:6px 0 6px 12px;display:flex;gap:12px}
+.logos li{flex:none;width:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);text-align:center;transition:transform .15s,border-color .15s}
 .logos li:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
 .logos svg{width:40px;height:40px;flex:none}
-.logos span{font-size:14px;font-weight:500;line-height:1.3}
-@media(max-width:600px){.logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.logos li{padding:14px 6px 12px}.logos svg{width:32px;height:32px}.logos span{font-size:13px}}
+.logos span{font-size:14px;font-weight:500;line-height:1.3;white-space:nowrap}
+@media(max-width:600px){.track{animation-duration:35s}.logos{gap:8px;padding-left:8px}.logos li{width:108px;padding:14px 6px 12px}.logos svg{width:32px;height:32px}.logos span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.track{animation:none}.logos[aria-hidden]{display:none}}

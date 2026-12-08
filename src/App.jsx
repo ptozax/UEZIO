@@ -153,14 +153,21 @@ export default function App() {
         <section className="band proc">
           <div className="wrap">
             <Head {...t.stack} />
-            <ul className="logos">
-              {STACK.map(i => (
-                <li key={i.slug}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" fill={isDark(i.hex) ? 'currentColor' : `#${i.hex}`}><path d={i.path} /></svg>
-                  <span>{i.title}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="marquee">
+              {/* The list is drawn twice so the loop is seamless; the copy is hidden from screen readers. */}
+              <div className="track">
+                {[0, 1].map(copy => (
+                  <ul className="logos" key={copy} aria-hidden={copy === 1 || undefined}>
+                    {STACK.map(i => (
+                      <li key={i.slug}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" fill={isDark(i.hex) ? 'currentColor' : `#${i.hex}`}><path d={i.path} /></svg>
+                        <span>{i.title}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
