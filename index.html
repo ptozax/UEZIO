@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EUZIO</title>
+<meta name="claude:search" content="EUZIO is a freelance software studio website in Thai, offering web apps, mobile apps, custom ERP and back-office systems, automation bots and API integrations. Visitors read the services, the working process, starting prices and FAQ, then build a project brief in a form and copy it to send. Deep oxford-blue bands, white panels and magenta accents with an illustrated build pipeline in the hero. A freelancer portfolio and hire-me landing page.">
+<meta name="description" content="EUZIO รับพัฒนาซอฟต์แวร์แบบฟรีแลนซ์ เว็บแอป แอปมือถือ ระบบหลังบ้าน/ERP บอท และเชื่อมต่อ API">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a studio landing page, confident and tidy
+   IDEA a build pipeline board: a brief enters, passes stations, ships as software
+   PICTURE wide hero route with four stations (brief, design, build, launch) and a token travelling it
+   COLOUR oxford blue #0b1f4b ground band, white panels, magenta #e0115f for what matters, sky #8fd3ff support
+   TYPE Red Hat Display 700/900 + Red Hat Text, IBM Plex Sans Thai for Thai
+   LAYOUT nav, title across top with CTA, pipeline full width beneath; stacks title, picture, buttons on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0d1530,#e9eefc);--soft:light-dark(#4a5578,#a9b4d6);--panel:light-dark(#f3f5fb,#0e1a3d);--line:light-dark(#dfe4f1,#1d2b57);--navy:#0b1f4b;--navy2:#132c66;--mag:#e0115f;--sky:#8fd3ff;--white:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Red Hat Text","IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display","IBM Plex Sans Thai",system-ui,sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:700 16px "Red Hat Display","IBM Plex Sans Thai",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.chip:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.btn.pri{background:var(--mag);color:#fff}
+.btn.pri:hover{background:#c50e52}
+.btn.ghost{border-color:color-mix(in srgb,currentColor 40%,transparent);color:inherit;background:transparent}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:1px solid #1d3577}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:900 22px "Red Hat Display",sans-serif;letter-spacing:.04em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.nav nav a{text-decoration:none;opacity:.85;padding:6px 0}
+.nav nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,64px);font-weight:900}
+.hero h1 b{font-weight:900}
+.hero .lead{font-size:17px;color:#c9d4f2;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.facts div{border-top:2px solid #2a438a;padding-top:10px}
+.facts b{display:block;font:700 22px "Red Hat Display","IBM Plex Sans Thai",sans-serif;color:#fff}
+.facts span{font-size:14px;color:#a9b8e6}
+.fig{position:relative;height:clamp(260px,30vw,360px);margin-top:clamp(28px,4vw,48px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig text{font-family:"Red Hat Display","IBM Plex Sans Thai",sans-serif}
+/* sections */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:36px}
+.head p{color:var(--soft);font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
+.card .ic svg{width:28px;height:28px}
+.card p{color:var(--soft)}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--sky) 22%,transparent);color:var(--ink)}
+/* process */
+.proc{background:var(--panel);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{position:relative;padding:22px 18px 4px 0;border-top:4px solid var(--navy)}
+.steps li:last-child{border-top-color:var(--mag)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:700 14px/28px "Red Hat Display";text-align:center;border:3px solid var(--panel)}
+.steps li:last-child::before{background:var(--mag)}
+.steps h3{margin:4px 0 6px}
+.steps p{color:var(--soft);font-size:15px}
+.steps small{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--mag)}
+:root[data-theme=dark] .steps li{border-top-color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li{border-top-color:var(--sky)}:root:not([data-theme=light]) .steps li:last-child{border-top-color:var(--mag)}}
+:root[data-theme=dark] .steps li:last-child{border-top-color:var(--mag)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.plan.hot{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plan.hot p,.plan.hot li{color:#c9d4f2}
+.plan .price{font:900 clamp(28px,3vw,36px) "Red Hat Display",sans-serif;white-space:nowrap}
+.plan .price small{font:500 15px "Red Hat Text","IBM Plex Sans Thai",sans-serif;opacity:.75}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--soft)}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--mag);border-bottom:2.5px solid var(--mag);transform:rotate(-45deg)}
+.plan .btn{margin-top:auto}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;background:var(--mag);color:#fff;padding:2px 10px;border-radius:99px}
+.note{margin-top:16px;font-size:14px;color:var(--soft)}
+/* stack */
+.stackrow{display:flex;flex-wrap:wrap;gap:10px}
+.stackrow span{border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:500;background:var(--panel)}
+/* brief form */
+.brief{background:var(--navy);color:#fff}
+.brief .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.brief h2{color:#fff}
+.brief .lead{color:#c9d4f2;margin-top:12px}
+form{display:grid;gap:16px;background:#fff;color:#0d1530;border-radius:20px;padding:clamp(18px,3vw,28px)}
+label,legend{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+fieldset{border:0;margin:0;padding:0}
+input,select,textarea{width:100%;font:16px "Red Hat Text","IBM Plex Sans Thai",sans-serif;padding:11px 12px;border:1.5px solid #c8cfe3;border-radius:10px;background:#fff;color:#0d1530;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid #c8cfe3;border-radius:99px;font-size:15px;cursor:pointer;user-select:none}
+.chip input:checked+span{background:#0b1f4b;border-color:#0b1f4b;color:#fff}
+.err{color:#c50e52;font-size:14px;min-height:1em}
+.out{background:#061433;border:1px solid #2a438a;border-radius:16px;padding:18px;display:none}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 "IBM Plex Sans Thai","Red Hat Text",sans-serif;color:#e9eefc;margin:0 0 14px;max-height:320px;overflow:auto}
+.contact{display:grid;gap:10px;margin-top:24px}
+.contact a{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;font-weight:500}
+.contact a span{color:#a9b8e6;font-weight:400;min-width:5.5em}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 22px/1 "Red Hat Display";color:var(--mag)}
+details[open] summary::after{content:"−"}
+details p{color:var(--soft);padding-bottom:16px}
+footer{background:#061433;color:#a9b8e6;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .logo{color:#fff;font-size:18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:980px){.svc,.plans{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}}
+@media(max-width:760px){.hero .top,.head,.brief .grid,.faq{grid-template-columns:minmax(0,1fr)}.nav nav{display:none}}
+@media(max-width:600px){.svc,.plans,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.facts b{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="EUZIO หน้าแรก">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e0115f"/><path d="M9 9h14M9 16h10M9 23h14M9 9v14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+      EUZIO
+    </a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#services">บริการ</a><a href="#process">ขั้นตอน</a><a href="#pricing">ราคา</a><a href="#faq">คำถาม</a>
+    </nav>
+    <a class="btn pri" href="#brief">จ้างงาน</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>รับทำซอฟต์แวร์ ตั้งแต่ไอเดียจนใช้งานจริง</h1>
+        <p class="lead" style="margin-top:16px">EUZIO รับพัฒนาเว็บแอป แอปมือถือ ระบบหลังบ้าน บอท และงานเชื่อมต่อระบบ คุยกับคนเขียนโค้ดโดยตรง ไม่ผ่านคนกลาง ราคาชัดก่อนเริ่ม ส่งงานเป็นรอบให้ทดลองใช้ได้ทุกสัปดาห์</p>
+        <div class="acts">
+          <a class="btn pri" href="#brief">เล่าโปรเจกต์ให้ฟัง</a>
+          <a class="btn ghost" href="#pricing">ดูราคาเริ่มต้น</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>ภายใน 24 ชม.</b><span>ตอบกลับทุกบรีฟ</span></div>
+        <div><b>ทุกสัปดาห์</b><span>ส่งเดโมให้ลองใช้</span></div>
+        <div><b>30 วัน</b><span>แก้บั๊กหลังส่งมอบฟรี</span></div>
+      </div>
+    </div>
+    <div class="fig" aria-label="เส้นทางงาน: รับบรีฟ ออกแบบ พัฒนา และเปิดใช้งาน">
+      <svg id="pipe" role="img"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>งานที่รับทำ</h2>
+      <p>ทุกงานเริ่มจากปัญหาของธุรกิจคุณ แล้วเลือกเครื่องมือที่เหมาะกับงบและการดูแลระยะยาว ไม่ใช่เลือกจากความชอบของคนเขียน</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band proc" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>ทำงานกันแบบนี้</h2>
+      <p>แบ่งงานเป็นรอบสั้น ๆ คุณเห็นของจริงตั้งแต่สัปดาห์แรก และปรับทิศทางได้ก่อนเสียเวลาไปไกล</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <h2>ราคาเริ่มต้น</h2>
+      <p>ราคาจริงประเมินจากขอบเขตงาน แจ้งเป็นใบเสนอราคาแบบเหมาก่อนเริ่ม แบ่งจ่ายตามรอบส่งงาน ไม่มีค่าใช้จ่ายแอบแฝง</p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="note">ราคาด้านบนเป็นตัวอย่างช่วงราคาเริ่มต้น ยังไม่รวมค่าโดเมน โฮสติ้ง และบริการภายนอก</p>
+  </div>
+</section>
+
+<section class="band proc">
+  <div class="wrap">
+    <div class="head">
+      <h2>เครื่องมือที่ใช้ประจำ</h2>
+      <p>เลือกเทคโนโลยีที่หาคนดูแลต่อได้ง่าย มีเอกสารครบ และส่งมอบซอร์สโค้ดให้คุณเป็นเจ้าของทั้งหมด</p>
+    </div>
+    <div class="stackrow" id="stack"></div>
+  </div>
+</section>
+
+<section class="band brief" id="brief">
+  <div class="wrap grid">
+    <div>
+      <h2>เล่าโปรเจกต์ให้ฟัง</h2>
+      <p class="lead">กรอกสั้น ๆ แล้วกด “สร้างบรีฟ” ระบบจะเรียบเรียงเป็นข้อความพร้อมส่ง คัดลอกไปส่งทางอีเมลหรือ LINE ได้เลย จะตอบกลับพร้อมคำถามเพิ่มเติมและช่วงราคาภายใน 24 ชั่วโมง</p>
+      <div class="contact">
+        <a href="mailto:hello@euzio.dev"><span>อีเมล</span>hello@euzio.dev</a>
+        <a href="https://line.me/ti/p/~euzio"><span>LINE</span>@euzio</a>
+        <a href="https://github.com/ptozax"><span>GitHub</span>github.com/ptozax</a>
+      </div>
+      <p class="note" style="color:#a9b8e6">อีเมลและ LINE ข้างต้นเป็นตัวอย่าง เปลี่ยนเป็นช่องทางจริงก่อนเปิดเว็บ</p>
+    </div>
+    <div>
+      <form id="f" novalidate>
+        <div class="two">
+          <div><label for="nm">ชื่อ / บริษัท</label><input id="nm" autocomplete="name" placeholder="เช่น ร้านกาแฟบ้านสวน"></div>
+          <div><label for="ct">ช่องทางติดต่อกลับ</label><input id="ct" placeholder="อีเมล เบอร์ หรือ LINE ID"></div>
+        </div>
+        <fieldset>
+          <legend>อยากได้อะไร (เลือกได้หลายข้อ)</legend>
+          <div class="chips" id="kinds"></div>
+        </fieldset>
+        <div class="two">
+          <div><label for="bg">งบประมาณ</label><select id="bg">
+            <option>ยังไม่แน่ใจ ขอคำแนะนำ</option><option>ต่ำกว่า 20,000 บาท</option><option>20,000 – 60,000 บาท</option><option>60,000 – 150,000 บาท</option><option>มากกว่า 150,000 บาท</option>
+          </select></div>
+          <div><label for="tl">อยากใช้งานได้เมื่อไหร่</label><select id="tl">
+            <option>ภายใน 1 เดือน</option><option selected>1 – 3 เดือน</option><option>3 เดือนขึ้นไป</option><option>ยังไม่กำหนด</option>
+          </select></div>
+        </div>
+        <div><label for="ds">เล่ารายละเอียด</label><textarea id="ds" placeholder="ปัญหาที่อยากแก้ ใครจะใช้ระบบ มีระบบเดิมหรือไฟล์ Excel อยู่แล้วไหม"></textarea></div>
+        <p class="err" id="er" role="alert"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn pri" type="submit">สร้างบรีฟ</button>
+          <button class="btn ghost" type="reset">ล้างฟอร์ม</button>
+        </div>
+      </form>
+      <div class="out" id="out" aria-live="polite">
+        <pre id="txt"></pre>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn pri" id="cp" type="button">คัดลอกข้อความ</button>
+          <a class="btn ghost" id="ml" href="#" style="color:#fff">เปิดในแอปอีเมล</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div>
+      <h2>คำถามที่พบบ่อย</h2>
+      <p class="note" style="font-size:16px">ไม่เจอคำตอบที่ต้องการ ส่งคำถามมาในบรีฟได้เลย</p>
+    </div>
+    <div id="qa"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <a class="logo" href="#top">EUZIO</a>
+    <span>รับพัฒนาซอฟต์แวร์แบบฟรีแลนซ์ · ทำงานรีโมตทั่วประเทศ</span>
+    <span>© <span id="yr"></span> EUZIO</span>
+  </div>
+</footer>
+
+<script>
+{
+const IC={
+ web:'<rect x="3" y="5" width="22" height="16" rx="2.5" stroke="#8fd3ff" stroke-width="2.2" fill="none"/><path d="M3 10h22" stroke="#8fd3ff" stroke-width="2.2"/><path d="M9 25h10" stroke="#e0115f" stroke-width="2.6" stroke-linecap="round"/>',
+ mob:'<rect x="8" y="2.5" width="12" height="23" rx="3" stroke="#8fd3ff" stroke-width="2.2" fill="none"/><circle cx="14" cy="21" r="1.6" fill="#e0115f"/>',
+ erp:'<rect x="3" y="4" width="9" height="9" rx="2" fill="#8fd3ff"/><rect x="16" y="4" width="9" height="9" rx="2" fill="none" stroke="#8fd3ff" stroke-width="2.2"/><rect x="3" y="16" width="9" height="9" rx="2" fill="none" stroke="#8fd3ff" stroke-width="2.2"/><rect x="16" y="16" width="9" height="9" rx="2" fill="#e0115f"/>',
+ bot:'<rect x="5" y="9" width="18" height="14" rx="4" stroke="#8fd3ff" stroke-width="2.2" fill="none"/><circle cx="11" cy="16" r="2" fill="#e0115f"/><circle cx="17" cy="16" r="2" fill="#e0115f"/><path d="M14 4v5" stroke="#8fd3ff" stroke-width="2.2" stroke-linecap="round"/>',
+ api:'<circle cx="7" cy="14" r="4" stroke="#8fd3ff" stroke-width="2.2" fill="none"/><circle cx="21" cy="7" r="3.2" fill="#e0115f"/><circle cx="21" cy="21" r="3.2" fill="#8fd3ff"/><path d="M10.5 12.3 18 8.4M10.5 15.7 18 19.6" stroke="#8fd3ff" stroke-width="2.2"/>',
+ fix:'<path d="M17 4a6 6 0 0 0-6.5 8L4 18.5 7.5 22 14 15.5A6 6 0 0 0 22 9l-3.6 3.6-3.5-.9-.9-3.5Z" stroke="#8fd3ff" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="7" cy="19" r="1.4" fill="#e0115f"/>'
+};
+const SVC=[
+ {i:'web',t:'เว็บแอปและเว็บไซต์',d:'เว็บบริษัท หน้าขายของ ระบบจองคิว ระบบสมาชิก แดชบอร์ด',l:['รองรับมือถือทุกขนาด','ระบบหลังบ้านแก้เนื้อหาเองได้','ทำ SEO พื้นฐานให้'],g:['React','Next.js','Laravel']},
+ {i:'mob',t:'แอปมือถือ',d:'แอป iOS และ Android จากโค้ดชุดเดียว พร้อมขึ้น Store',l:['แจ้งเตือน Push','ล็อกอินโซเชียล','ชำระเงินในแอป'],g:['Flutter','React Native']},
+ {i:'erp',t:'ระบบหลังบ้าน / ERP',d:'ระบบสต็อก ขาย ใบเสนอราคา บัญชี HR ออกแบบตามขั้นตอนงานจริงของคุณ',l:['สิทธิ์ผู้ใช้ตามตำแหน่ง','ออกรายงาน PDF / Excel','ย้ายข้อมูลจาก Excel เดิม'],g:['Python','Node.js','PostgreSQL']},
+ {i:'bot',t:'บอทและงานอัตโนมัติ',d:'LINE OA บอท Discord บอท สคริปต์ดึงข้อมูล ลดงานทำมือซ้ำ ๆ',l:['ตอบแชทอัตโนมัติ','แจ้งเตือนเข้ากลุ่ม','ตั้งเวลารันงาน'],g:['LINE API','Discord','Python']},
+ {i:'api',t:'เชื่อมต่อระบบและ API',d:'เชื่อมเว็บกับ Payment ขนส่ง Google Sheets หรือระบบเดิมของบริษัท',l:['ออกแบบ REST API','Webhook และ Sync ข้อมูล','เอกสาร API ครบ'],g:['REST','Webhook','OAuth']},
+ {i:'fix',t:'ดูแลและแก้ระบบเดิม',d:'รับแก้บั๊ก เพิ่มฟีเจอร์ ย้ายเซิร์ฟเวอร์ ปรับความเร็ว ระบบที่คนเดิมทิ้งไว้',l:['ตรวจโค้ดก่อนเสนอราคา','สำรองข้อมูลก่อนแก้','สัญญาดูแลรายเดือน'],g:['Docker','Linux','Cloud']}
+];
+const STEPS=[
+ ['คุยโจทย์','ฟังปัญหา ถามคำถาม และสรุปสิ่งที่ต้องมีในเวอร์ชันแรก','ฟรี 30–60 นาที'],
+ ['เสนอราคา','ใบเสนอราคาแบบเหมา แบ่งงวด ระบุขอบเขตและกำหนดส่งชัดเจน','ภายใน 2–3 วัน'],
+ ['ออกแบบ','วางโครงหน้าจอและฐานข้อมูล ให้คุณกดลองก่อนเขียนจริง','สัปดาห์แรก'],
+ ['พัฒนา','เขียนเป็นรอบ ส่งลิงก์ทดสอบทุกสัปดาห์ ปรับตามคอมเมนต์','ตามขอบเขตงาน'],
+ ['ส่งมอบ','ขึ้นระบบจริง ส่งซอร์สโค้ด คู่มือ และสอนใช้งาน','รับประกัน 30 วัน']
+];
+const PLANS=[
+ {n:'เริ่มต้น',p:'8,000',u:'บาทขึ้นไป',d:'เว็บไซต์บริษัท แลนดิ้งเพจ หรือบอทงานเดียว',l:['สูงสุด 5 หน้า หรือ 1 ฟังก์ชันหลัก','ส่งงานใน 1–2 สัปดาห์','แก้ไขได้ 2 รอบ']},
+ {n:'ธุรกิจ',p:'35,000',u:'บาทขึ้นไป',d:'เว็บแอปที่มีระบบสมาชิก หลังบ้าน และฐานข้อมูล',l:['ระบบล็อกอินและสิทธิ์ผู้ใช้','หลังบ้านจัดการข้อมูล','เชื่อมต่อ Payment หรือ LINE','ส่งงานใน 4–8 สัปดาห์'],hot:1},
+ {n:'ระบบเฉพาะ',p:'ประเมินตามงาน',u:'',d:'ERP แอปมือถือ หรือระบบที่ต้องเชื่อมกับของเดิม',l:['วิเคราะห์ขั้นตอนงานก่อนเริ่ม','แบ่งเฟสตามงบ','สัญญาดูแลรายเดือนต่อได้']}
+];
+const STACK=['TypeScript','React','Next.js','Vue','Flutter','Node.js','Python','FastAPI','Laravel','PostgreSQL','MySQL','Redis','Docker','Nginx','AWS','Google Cloud','Firebase','LINE Messaging API','Git / GitHub'];
+const QA=[
+ ['ต้องจ่ายเงินตอนไหน','แบ่งเป็นงวด โดยทั่วไปคือ มัดจำ 30% ตอนเริ่ม 40% เมื่อส่งเดโมครบฟีเจอร์ และ 30% เมื่อส่งมอบขึ้นระบบจริง'],
+ ['ได้ซอร์สโค้ดไหม','ได้ทั้งหมด ส่งมอบผ่าน Git repository ของคุณ พร้อมเอกสารการติดตั้ง คุณเป็นเจ้าของโค้ดเต็มที่'],
+ ['ถ้าอยากเพิ่มฟีเจอร์ระหว่างทำ','ทำได้ จะประเมินเวลาและราคาส่วนที่เพิ่มให้ดูก่อน คุณเลือกได้ว่าจะเพิ่มในรอบนี้หรือเก็บไว้เฟสถัดไป'],
+ ['หลังส่งมอบมีปัญหาทำอย่างไร','แก้บั๊กที่เกิดจากงานฟรี 30 วัน หลังจากนั้นมีแพ็กเกจดูแลรายเดือน หรือจ้างแก้เป็นครั้งได้'],
+ ['รับงานต่างจังหวัดหรือต่างประเทศไหม','รับ ทำงานแบบรีโมตทั้งหมด ประชุมผ่าน Google Meet หรือ LINE และอัปเดตงานผ่านลิงก์ทดสอบ'],
+ ['ต้องมีโดเมนและเซิร์ฟเวอร์เองไหม','ไม่จำเป็น ช่วยแนะนำและตั้งค่าให้ได้ โดยจดในชื่อของคุณเพื่อให้คุณถือสิทธิ์เอง']
+];
+const KINDS=['เว็บไซต์','เว็บแอป','แอปมือถือ','ระบบหลังบ้าน / ERP','บอท / อัตโนมัติ','เชื่อมต่อ API','แก้ระบบเดิม'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+$('svc').innerHTML=SVC.map(s=>`<article class="card"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${IC[s.i]}</svg></div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${s.g.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+$('steps').innerHTML=STEPS.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small></li>`).join('');
+$('plans').innerHTML=PLANS.map(p=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="badge">เลือกบ่อยที่สุด</span>':''}<h3>${p.n}</h3><div class="price">${p.p} <small>${p.u}</small></div><p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'pri':'ghost'}" href="#brief" data-plan="${p.n}">ขอใบเสนอราคา</a></div>`).join('');
+$('stack').innerHTML=STACK.map(x=>`<span>${x}</span>`).join('');
+$('qa').innerHTML=QA.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+$('kinds').innerHTML=KINDS.map((k,i)=>`<label class="chip" style="margin:0;font-weight:400"><input type="checkbox" name="k" value="${k}" id="k${i}"><span>${k}</span></label>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+/* hero pipeline */
+const svg=$('pipe');
+const ST=[['รับบรีฟ','คุยโจทย์ สรุปขอบเขต'],['ออกแบบ','หน้าจอ + ฐานข้อมูล'],['พัฒนา','เดโมทุกสัปดาห์'],['เปิดใช้งาน','ขึ้นระบบจริง']];
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const narrow=W<560,n=ST.length,m=narrow?16:40;
+ const y=H*0.52,gap=(W-2*m)/n,bw=Math.min(gap-(narrow?10:28),230),bh=narrow?Math.min(H*.5,150):Math.min(H*.56,190);
+ let o='<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a80"/><stop offset="1" stop-color="#11285e"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0337a"/><stop offset="1" stop-color="#c50e52"/></linearGradient></defs>';
+ o+=`<path d="M0 ${y}H${W}" stroke="#1d3577" stroke-width="${narrow?10:16}" stroke-linecap="round"/>`;
+ o+=`<path id="rt" d="M${m} ${y}H${W-m}" stroke="#8fd3ff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>`;
+ ST.forEach((s,i)=>{
+  const cx=m+gap*i+gap/2,x=cx-bw/2,top=y-bh/2,last=i===n-1;
+  o+=`<rect x="${x+6}" y="${top+10}" width="${bw}" height="${bh}" rx="16" fill="#061433" opacity=".55"/>`;
+  o+=`<rect x="${x}" y="${top}" width="${bw}" height="${bh}" rx="16" fill="url(#${last?'gm':'gb'})" stroke="${last?'#ff5c9a':'#2a4ea6'}"/>`;
+  o+=`<rect x="${x+1}" y="${top+1}" width="${bw-2}" height="6" rx="3" fill="#fff" opacity=".14"/>`;
+  const ix=x+(narrow?10:18),iy=top+(narrow?12:20),sz=narrow?0:1;
+  if(sz){
+   if(i===0)o+=`<rect x="${ix}" y="${iy}" width="34" height="42" rx="4" fill="#fff"/><path d="M${ix+7} ${iy+12}h20M${ix+7} ${iy+20}h20M${ix+7} ${iy+28}h12" stroke="#0b1f4b" stroke-width="3" stroke-linecap="round"/>`;
+   if(i===1)o+=`<rect x="${ix}" y="${iy}" width="46" height="34" rx="4" fill="none" stroke="#8fd3ff" stroke-width="3"/><rect x="${ix+6}" y="${iy+7}" width="14" height="20" rx="2" fill="#8fd3ff"/><path d="M${ix+25} ${iy+10}h15M${ix+25} ${iy+17}h15M${ix+25} ${iy+24}h9" stroke="#8fd3ff" stroke-width="2.6" stroke-linecap="round"/>`;
+   if(i===2)o+=`<path d="M${ix+12} ${iy+6}l-12 12 12 12M${ix+38} ${iy+6}l12 12-12 12" stroke="#8fd3ff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${ix+30} ${iy+2}l-10 32" stroke="#e0115f" stroke-width="3.4" stroke-linecap="round"/>`;
+   if(i===3)o+=`<path d="M${ix+20} ${iy}c10 6 14 16 12 28h-16c-2-12 2-22 4-28Z" fill="#fff"/><circle cx="${ix+24}" cy="${iy+14}" r="4" fill="#e0115f"/><path d="M${ix+16} ${iy+30}l-6 10M${ix+32} ${iy+30}l6 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  const ty=top+bh-(narrow?18:46),fs=narrow?Math.max(13,Math.min(15,bw/6)):20;
+  o+=`<text x="${x+(narrow?10:18)}" y="${narrow?top+bh/2+5:ty}" fill="#fff" font-size="${fs}" font-weight="700">${esc(narrow?s[0].slice(0,9):s[0])}</text>`;
+  if(!narrow)o+=`<text x="${x+18}" y="${ty+24}" fill="${last?'#ffe1ec':'#a9b8e6'}" font-size="14">${esc(s[1])}</text>`;
+  o+=`<circle cx="${cx}" cy="${top-1}" r="${narrow?5:7}" fill="${last?'#e0115f':'#8fd3ff'}" stroke="#0b1f4b" stroke-width="3"/>`;
+ });
+ const tr=narrow?7:11;
+ o+=`<g id="tok"><circle r="${tr+6}" fill="#e0115f" opacity=".25"/><circle r="${tr}" fill="#e0115f" stroke="#fff" stroke-width="3"/></g>`;
+ svg.innerHTML=o;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ tokY=y-bh/2-(narrow?18:28);tokA=m+gap/2;tokB=m+gap*(n-.5);
+};
+let tokY=0,tokA=0,tokB=0,t0=performance.now();
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=now=>{
+ const tk=document.getElementById('tok');
+ if(tk){const p=still?1:((now-t0)/7000)%1,e=p<.5?2*p*p:1-((-2*p+2)**2)/2;tk.setAttribute('transform',`translate(${tokA+(tokB-tokA)*e} ${tokY})`)}
+ if(!still)requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+
+/* plan button preselect */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(a){const d=$('ds');if(!d.value)d.value=`สนใจแพ็กเกจ "${a.dataset.plan}" `;}});
+
+/* brief builder */
+const KEY='euzio-brief';
+const fields=['nm','ct','bg','tl','ds'];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...Object.fromEntries(fields.map(f=>[f,$(f).value])),k:[...document.querySelectorAll('[name=k]:checked')].map(c=>c.value)}))}catch(_){}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){fields.forEach(f=>{if(s[f]!=null)$(f).value=s[f]});document.querySelectorAll('[name=k]').forEach(c=>c.checked=(s.k||[]).includes(c.value))}}catch(_){}
+$('f').addEventListener('input',save);
+$('f').addEventListener('reset',()=>{setTimeout(()=>{save();$('out').classList.remove('on');$('er').textContent=''},0)});
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const k=[...document.querySelectorAll('[name=k]:checked')].map(c=>c.value);
+ const miss=[];if(!$('nm').value.trim())miss.push('ชื่อ');if(!$('ct').value.trim())miss.push('ช่องทางติดต่อ');if(!k.length)miss.push('ประเภทงาน');if($('ds').value.trim().length<10)miss.push('รายละเอียดอย่างน้อย 10 ตัวอักษร');
+ if(miss.length){$('er').textContent='ยังขาด: '+miss.join(', ');return}
+ $('er').textContent='';
+ const txt=`สวัสดีครับ/ค่ะ EUZIO\n\nชื่อ / บริษัท: ${$('nm').value.trim()}\nติดต่อกลับ: ${$('ct').value.trim()}\nประเภทงาน: ${k.join(', ')}\nงบประมาณ: ${$('bg').value}\nกำหนดใช้งาน: ${$('tl').value}\n\nรายละเอียด:\n${$('ds').value.trim()}`;
+ $('txt').textContent=txt;
+ $('ml').href='mailto:hello@euzio.dev?subject='+encodeURIComponent('บรีฟโปรเจกต์จาก '+$('nm').value.trim())+'&body='+encodeURIComponent(txt);
+ $('out').classList.add('on');$('out').scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'});
+});
+$('cp').addEventListener('click',async()=>{const b=$('cp');try{await navigator.clipboard.writeText($('txt').textContent);b.textContent='คัดลอกแล้ว'}catch(_){const r=document.createRange();r.selectNodeContents($('txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='เลือกข้อความแล้ว กด Ctrl+C'}setTimeout(()=>b.textContent='คัดลอกข้อความ',2500)});
+}
+</script>
+</body>
+</html>
