@@ -70,7 +70,7 @@ a{color:inherit}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li{border-top-color:var(--sky)}:root:not([data-theme=light]) .steps li:last-child{border-top-color:var(--mag)}}
 :root[data-theme=dark] .steps li:last-child{border-top-color:var(--mag)}
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
 .plan{border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
 .plan.hot{background:var(--navy);color:#fff;border-color:var(--navy)}
 .plan.hot p,.plan.hot li{color:#c9d4f2}
